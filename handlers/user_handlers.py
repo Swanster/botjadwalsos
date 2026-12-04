@@ -288,7 +288,7 @@ def register_user_handlers(bot: telebot.TeleBot):
         user_id = user.id
         user_group = get_user_group(user_id)
         if not user_group:
-            bot.send_message(chat_id, "❌ Akun Anda belum terdaftar di grup manapun (INFRA_DELIVERY/INFRA_OPERATION/APPS/MONITORING). Silakan hubungi Admin untuk didaftarkan.", message_thread_id=thread_id)
+            bot.send_message(chat_id, "❌ Akun Anda belum terdaftar di divisi aktif (INFRA_DELIVERY/INFRA_OPERATION/MONITORING). Silakan hubungi Admin untuk didaftarkan.", message_thread_id=thread_id)
             return
 
         jadwal_bulan_ini = get_jadwal_for_month(tahun, bulan)
@@ -448,7 +448,7 @@ def register_user_handlers(bot: telebot.TeleBot):
             "📌 *Catatan aturan jadwal:*\n"
             "- Infra Delivery wajib memilih tepat 1 jadwal per bulan saat menyimpan melalui /start.\n"
             "- Infra Operation mengikuti maksimal hari/bulan yang diatur Admin (default 5).\n"
-            "- APPS dan MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
+            "- MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
             "- Setiap orang maksimal 1 Sabtu dan 1 Minggu setiap bulan.\n"
             "- Tukar jadwal harus tipe hari yang sama.\n"
             "- /tanya tidak melayani topik vulgar, politik, SARA, atau detail internal program."
@@ -946,7 +946,7 @@ def register_help_handler(bot: telebot.TeleBot):
                 "📌 *Catatan aturan jadwal:*\n"
                 "- Infra Delivery wajib memilih tepat 1 jadwal per bulan saat menyimpan melalui /start.\n"
                 "- Infra Operation mengikuti maksimal hari/bulan yang diatur Admin (default 5).\n"
-                "- APPS dan MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
+                "- MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
                 "- Setiap orang maksimal 1 Sabtu dan 1 Minggu setiap bulan.\n"
                 "- Tukar jadwal harus tipe hari yang sama.\n"
                 "- /tanya tidak melayani topik vulgar, politik, SARA, atau detail internal program."

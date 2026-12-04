@@ -10,7 +10,7 @@ from collections import defaultdict
 
 from config import ADMIN_ID, GROUP_CHAT_ID, ALLOWED_TOPIC_ID
 from core.database import (
-    GROUP_NAMES, GROUP_LABELS, normalize_group_name,
+    GROUP_NAMES, ACTIVE_GROUP_NAMES, GROUP_LABELS, normalize_group_name,
     get_bulan_dibuka, get_bulan_dibuka_list, buka_bulan_baru, format_tanggal_indonesia, 
     get_jadwal_for_month, tutup_bulan_aktif, get_user_group, 
     get_user_by_telegram_username, set_user_group, get_all_months_status,
@@ -47,7 +47,7 @@ def register_admin_handlers(bot: telebot.TeleBot):
             f"📌 *Catatan aturan jadwal:*\n"
             f"- Infra Delivery wajib memilih tepat 1 jadwal per bulan saat menyimpan melalui /start.\n"
             f"- Infra Operation mengikuti maksimal hari/bulan yang diatur Admin (default 5).\n"
-            f"- APPS dan MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
+            f"- MONITORING mengikuti maksimal hari/bulan pada Settings.\n"
             f"- Setiap orang maksimal 1 Sabtu dan 1 Minggu setiap bulan.\n"
             f"- Tukar jadwal harus tipe hari yang sama."
         )
@@ -286,7 +286,7 @@ def register_admin_handlers(bot: telebot.TeleBot):
                     telegram_username = row[2].strip().lstrip('@')
                     group_name = normalize_group_name(row[3])
                     
-                    if group_name not in GROUP_NAMES:
+                    if group_name not in ACTIVE_GROUP_NAMES:
                         raise ValueError(f"Grup tidak valid: {group_name}")
 
                     # Simpan ke database

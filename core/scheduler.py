@@ -10,7 +10,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 
 from config import GROUP_CHAT_ID, ALLOWED_TOPIC_ID
 from core.database import (
-    GROUP_NAMES, GROUP_LABELS,
+    ACTIVE_GROUP_NAMES, GROUP_LABELS,
     get_jadwal_for_specific_date, get_all_absensi_in_range, get_jadwal_by_group,
     get_all_users_in_group, format_tanggal_indonesia,
     get_all_registered_users, get_users_with_schedule_in_range,
@@ -201,7 +201,7 @@ def build_pesan_peringatan_pengisian_jadwal():
         current_date += timedelta(days=1)
 
     kurang_isi_by_group = {}
-    for group_name in GROUP_NAMES:
+    for group_name in ACTIVE_GROUP_NAMES:
         entries = []
         for user in get_all_users_in_group(group_name):
             jadwal_bulan = get_user_jadwal_for_month(user['user_id'], tahun, bulan)

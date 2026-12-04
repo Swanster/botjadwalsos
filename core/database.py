@@ -62,6 +62,12 @@ GROUP_LABELS = {
     'APPS': 'APPS',
     'MONITORING': 'MONITORING',
 }
+# APPS remains in GROUP_NAMES only for compatibility with legacy data.
+ACTIVE_GROUP_NAMES = (
+    'INFRA_DELIVERY',
+    'INFRA_OPERATION',
+    'MONITORING',
+)
 LEGACY_GROUP_ALIASES = {
     'CE': 'INFRA_OPERATION',
     'INFRA': 'INFRA_OPERATION',
@@ -854,7 +860,7 @@ def get_group_assignment_count_for_date(tanggal, group_name, exclude_user_id=Non
 def get_group_quota_status_for_date(tanggal):
     """Mengambil status kuota semua divisi untuk satu tanggal."""
     status = {}
-    for group_name in GROUP_NAMES:
+    for group_name in ACTIVE_GROUP_NAMES:
         canonical = normalize_group_name(group_name)
         limit = get_group_quota(canonical)
         current = get_group_assignment_count_for_date(tanggal, canonical)

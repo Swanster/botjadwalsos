@@ -49,6 +49,8 @@ def test_reminder_disabled_does_not_send(tmp_path, monkeypatch):
 
 def test_reminder_does_not_spam_same_day(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch)
+    today = reminders.today_wita()
+    db.buka_bulan_baru(today.year, today.month)
     sent = []
 
     class Bot:

@@ -47,7 +47,6 @@
                         <select id="group_name" name="group_name" required class="input focus:ring-primary/40">
                             <option value="INFRA_DELIVERY">Infra Delivery</option>
                             <option value="INFRA_OPERATION">Infra Operation</option>
-                            <option value="APPS">APPS</option>
                             <option value="MONITORING">MONITORING</option>
                         </select>
                     </div>
@@ -65,7 +64,6 @@
         {% set groups = [
             ('INFRA_DELIVERY', '🚚', 'Infra Delivery', 'primary', members_by_group['INFRA_DELIVERY']),
             ('INFRA_OPERATION', '🏗️', 'Infra Operation', 'orange-500', members_by_group['INFRA_OPERATION']),
-            ('APPS', '📱', 'Applications & Systems', 'purple-500', members_by_group['APPS']),
             ('MONITORING', '👁️', 'Service Monitoring', 'teal-500', members_by_group['MONITORING'])
         ] %}
 
@@ -154,7 +152,6 @@
                             <select id="edit_group_name" name="group_name" required class="input focus:ring-primary/40 appearance-none bg-background">
                                 <option value="INFRA_DELIVERY">Infra Delivery</option>
                                 <option value="INFRA_OPERATION">Infra Operation</option>
-                                <option value="APPS">APPS</option>
                                 <option value="MONITORING">MONITORING</option>
                             </select>
                         </div>

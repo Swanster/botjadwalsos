@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core.database import (
-    GROUP_NAMES, GROUP_LABELS,
+    ACTIVE_GROUP_NAMES, GROUP_LABELS,
     verify_admin, get_admin_by_username, update_admin_password, get_all_admin_users,
     add_admin_user, delete_admin_user, update_admin_role,
     get_all_users_in_group, set_user_group, get_user_group, delete_user_from_group,
@@ -147,7 +147,7 @@ def create_app():
     def load_member_groups():
         groups = {
             group_name: [dict(member) for member in get_all_users_in_group(group_name)]
-            for group_name in GROUP_NAMES
+            for group_name in ACTIVE_GROUP_NAMES
         }
         all_members = [member for group in groups.values() for member in group]
         return groups, all_members
@@ -362,6 +362,11 @@ def create_app():
         if not user_id or not username:
             flash('User ID dan Username wajib diisi.', 'error')
             return redirect(url_for('members'))
+
+        group_name = group_name.strip().upper()
+        if group_name not in ACTIVE_GROUP_NAMES:
+            flash('Divisi tidak valid atau sudah tidak aktif.', 'error')
+            return redirect(url_for('members'))
         
         try:
             user_id = int(user_id)
@@ -380,6 +385,11 @@ def create_app():
         username = request.form.get('username', '').strip()
         telegram_username = request.form.get('telegram_username', '').strip()
         group_name = request.form.get('group_name', 'INFRA_OPERATION')
+
+        group_name = group_name.strip().upper()
+        if group_name not in ACTIVE_GROUP_NAMES:
+            flash('Divisi tidak valid atau sudah tidak aktif.', 'error')
+            return redirect(url_for('members'))
         
         set_user_group(user_id, username, telegram_username, group_name)
         canonical_group = get_user_group(user_id)
@@ -713,10 +723,8 @@ def create_app():
             # Update all settings from form
             keys = [
                 'kuota_infra',
-                'kuota_apps',
                 'kuota_monitoring',
                 'max_hari_infra_operation',
-                'max_hari_apps',
                 'max_hari_monitoring',
             ]
 

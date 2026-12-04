@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import date, datetime
 
 from core.database import (
-    GROUP_NAMES,
+    ACTIVE_GROUP_NAMES,
     GROUP_LABELS,
     format_tanggal_indonesia,
     get_all_users_in_group,
@@ -31,7 +31,7 @@ def build_monthly_report(tahun, bulan):
     jadwal_list = get_jadwal_for_month(tahun, bulan)
 
     members = []
-    for group_name in GROUP_NAMES:
+    for group_name in ACTIVE_GROUP_NAMES:
         for member in get_all_users_in_group(group_name):
             member_dict = dict(member)
             member_dict['display_name'] = _member_display_name(member_dict)
@@ -59,7 +59,7 @@ def build_monthly_report(tahun, bulan):
             'total': 0,
             'average': 0,
         }
-        for group_name in GROUP_NAMES
+        for group_name in ACTIVE_GROUP_NAMES
     }
     per_date = defaultdict(list)
 
@@ -133,7 +133,7 @@ def build_monthly_report(tahun, bulan):
         'under_capacity_dates_count': len(under_capacity),
         'under_quota': under_capacity,
         'over_quota': over_capacity,
-        'per_group': [per_group[group_name] for group_name in GROUP_NAMES],
+        'per_group': [per_group[group_name] for group_name in ACTIVE_GROUP_NAMES],
         'per_user': users_sorted,
         'zero_users': zero_users,
         'weekend_warnings': weekend_warnings,

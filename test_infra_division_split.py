@@ -558,24 +558,23 @@ def test_csv_import_normalization_and_validation():
 
 
 def test_monthly_report_includes_canonical_group_labels():
-    """Verify monthly report structures contain group_label for all 4 groups."""
+    """Verify monthly reports include only the active division group labels."""
     from core.monthly_report import build_monthly_report, format_monthly_report_for_telegram
     db.create_tables()
     db.set_user_group(1, 'Delivery User', 'deliv_user', 'INFRA_DELIVERY')
     db.set_user_group(2, 'Op User', 'op_user', 'INFRA_OPERATION')
-    db.set_user_group(3, 'Apps User', 'apps_user', 'APPS')
-    db.set_user_group(4, 'Mon User', 'mon_user', 'MONITORING')
+    db.set_user_group(3, 'Mon User', 'mon_user', 'MONITORING')
 
     db.add_jadwal_manual(1, 'Delivery User', 'deliv_user', '2026-09-01')
     db.add_jadwal_manual(2, 'Op User', 'op_user', '2026-09-02')
 
     report = build_monthly_report(2026, 9)
-    assert len(report['per_group']) == 4
+    assert len(report['per_group']) == 3
     labels = {g['group_name']: g['group_label'] for g in report['per_group']}
     assert labels['INFRA_DELIVERY'] == 'Infra Delivery'
     assert labels['INFRA_OPERATION'] == 'Infra Operation'
-    assert labels['APPS'] == 'APPS'
     assert labels['MONITORING'] == 'MONITORING'
+    assert 'APPS' not in labels
 
     telegram_text = format_monthly_report_for_telegram(report)
     assert 'Infra Delivery' in telegram_text

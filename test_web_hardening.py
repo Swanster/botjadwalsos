@@ -25,7 +25,7 @@ def _setup(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "DB_NAME", db_path)
     monkeypatch.setenv("DEFAULT_ADMIN_PASSWORD", ADMIN_PASSWORD)
     db.create_tables()
-    db.set_user_group(999, "Uji", "uji_tg", "APPS")
+    db.set_user_group(999, "Uji", "uji_tg", "INFRA_DELIVERY")
     yield
 
 
@@ -47,7 +47,7 @@ def test_post_from_foreign_origin_is_rejected():
 
     response = client.post(
         "/members/add",
-        data={"user_id": "1234", "username": "Penyusup", "group_name": "APPS"},
+        data={"user_id": "1234", "username": "Penyusup", "group_name": "INFRA_DELIVERY"},
         headers={"Origin": "https://jahat.example"},
     )
 
@@ -60,12 +60,38 @@ def test_post_from_same_origin_is_allowed():
 
     response = client.post(
         "/members/add",
+        data={"user_id": "1234", "username": "Budi", "group_name": "INFRA_DELIVERY"},
+        headers={"Origin": "http://localhost"},
+    )
+
+    assert response.status_code == 302
+    assert db.get_user_group(1234) == "INFRA_DELIVERY"
+
+
+def test_disbanded_apps_division_cannot_be_added():
+    client = _client()
+
+    response = client.post(
+        "/members/add",
         data={"user_id": "1234", "username": "Budi", "group_name": "APPS"},
         headers={"Origin": "http://localhost"},
     )
 
     assert response.status_code == 302
-    assert db.get_user_group(1234) == "APPS"
+    assert db.get_user_group(1234) is None
+
+
+def test_disbanded_apps_division_is_hidden_from_management_pages():
+    client = _client()
+
+    members = client.get("/members")
+    settings = client.get("/settings")
+
+    assert members.status_code == 200
+    assert settings.status_code == 200
+    assert "APPS" not in members.get_data(as_text=True)
+    assert "Applications & Systems" not in members.get_data(as_text=True)
+    assert "APPS" not in settings.get_data(as_text=True)
 
 
 def test_foreign_referer_is_rejected_when_origin_absent():
@@ -73,7 +99,7 @@ def test_foreign_referer_is_rejected_when_origin_absent():
 
     response = client.post(
         "/settings",
-        data={"kuota_apps": "9"},
+        data={"kuota_infra": "9"},
         headers={"Referer": "https://jahat.example/form"},
     )
 
@@ -84,10 +110,10 @@ def test_post_without_origin_header_is_allowed_for_internal_scripts():
     """curl/script internal tidak mengirim Origin; cookie SameSite=Lax tetap menahan browser."""
     client = _client()
 
-    response = client.post("/members/add", data={"user_id": "1234", "username": "Budi", "group_name": "APPS"})
+    response = client.post("/members/add", data={"user_id": "1234", "username": "Budi", "group_name": "INFRA_DELIVERY"})
 
     assert response.status_code == 302
-    assert db.get_user_group(1234) == "APPS"
+    assert db.get_user_group(1234) == "INFRA_DELIVERY"
 
 
 def test_get_is_not_affected_by_origin_check():
